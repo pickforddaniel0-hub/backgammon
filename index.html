@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backgammon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
+</head>
+<body class="theme-classic">
+  <div class="bg-glow"></div>
+
+  <div class="app">
+    <!-- ===== Side panel ===== -->
+    <aside class="panel">
+      <div class="brand">
+        <div class="logo">
+          <span class="logo-die"></span>
+        </div>
+        <div>
+          <h1>Backgammon</h1>
+          <p>HTML · CSS · JavaScript</p>
+        </div>
+      </div>
+
+      <div class="seg" id="modeSeg">
+        <button data-mode="ai">🤖 vs Computer</button>
+        <button data-mode="pvp">👥 2 Players</button>
+      </div>
+
+      <div class="players">
+        <div class="player" id="pW">
+          <div class="chip w"></div>
+          <div class="info">
+            <div class="name"></div>
+            <div class="meta">Pips: <b class="pip"></b> · Off: <b class="offc"></b>/15</div>
+            <div class="progress"><i></i></div>
+          </div>
+          <div class="score"></div>
+        </div>
+        <div class="player" id="pB">
+          <div class="chip b"></div>
+          <div class="info">
+            <div class="name"></div>
+            <div class="meta">Pips: <b class="pip"></b> · Off: <b class="offc"></b>/15</div>
+            <div class="progress"><i></i></div>
+          </div>
+          <div class="score"></div>
+        </div>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <div class="btns">
+        <button id="btnNew" class="btn primary">✦ New Game</button>
+        <button id="btnHint" class="btn">💡 Hint</button>
+        <button id="btnUndo" class="btn">↶ Undo</button>
+        <button id="btnSound" class="btn">🔊 Sound</button>
+        <button id="btnTheme" class="btn">🎨 Theme</button>
+        <button id="btnReset" class="btn">⟲ Reset</button>
+      </div>
+
+      <div class="history">
+        <h3>Move History</h3>
+        <ol id="log"></ol>
+      </div>
+
+      <div class="keys">
+        <span><kbd>Space</kbd> Roll / Confirm</span>
+        <span><kbd>Z</kbd> Undo</span>
+        <span><kbd>H</kbd> Hint</span>
+      </div>
+    </aside>
+
+    <!-- ===== Board ===== -->
+    <main class="stage">
+      <div class="board" id="board">
+        <svg id="boardSvg" viewBox="0 0 1100 720" preserveAspectRatio="none"></svg>
+        <div class="layer" id="marks"></div>
+        <div class="layer" id="checkers"></div>
+
+        <div class="side-ui" id="uiW"><div class="dice"></div><div class="actions"></div></div>
+        <div class="side-ui" id="uiB"><div class="dice"></div><div class="actions"></div></div>
+
+        <div class="center-card" id="centerCard">
+          <div class="cc-title">Who goes first?</div>
+          <div class="cc-sub">Each player rolls one die — the higher number starts</div>
+          <button class="btn-roll" data-act="open">🎲 Roll Dice</button>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Game over modal ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="trophy">🏆</div>
+      <h2 id="mTitle"></h2>
+      <p id="mSub"></p>
+      <div class="m-score" id="mScore"></div>
+      <button class="btn primary big" id="mAgain">Play Again</button>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
