@@ -2,6 +2,8 @@
 
 A complete, polished backgammon game built with plain **HTML + CSS + JavaScript** — no libraries, no frameworks, no build step.
 
+**▶️ Play it online:** https://pickforddaniel0-hub.github.io/backgammon/ · **🎬 Watch it being built:** https://youtu.be/4qX8JrKv_88
+
 ![Backgammon screenshot](docs/screenshot.png)
 
 ## ✨ Features
